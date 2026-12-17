@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            padding: 0px;
+            margin: 0px;
+        }
+        #sec1{
+            display: flex;
+            position: fixed;
+            background-color: #171717;;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+        #sec1 article img{
+            height: 100px;
+        } 
+        #sec1 article a{
+            text-decoration: none;
+            font-size: 16px;
+            color:rgb(215, 200, 113);
+            margin-right:50px;
+        }
+        #sec2 article img{
+            width:100%;
+        }
+        #sec2{
+            height:100vh;
+            background-image: url(image_d2b7ae9f.jpg);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            padding: 50px;
+        }
+        #sec2 .content{
+            color:#c6a05bf4;
+            font-size: 40px;
+        }
+        #about{
+            font-size: 42px;
+            background-color: #F3E6D0;
+            text-align: center;
+        }
+        #about h4{
+            color:brown;
+        }
+        #italic{
+            font-style: italic;
+        }
+        #gold{
+            color:rgba(94, 69, 7, 0.4)
+        }
+
+/* RESPONSIVE DESIGN */
+
+/* Tablets */
+@media screen and (max-width: 1024px) {
+
+    #sec1 article img {
+        height: 75px;
+    }
+
+    #sec1 article a {
+        font-size: 14px;
+        margin-right: 20px;
+    }
+
+    #sec2 {
+        padding: 30px;
+    }
+
+    #sec2 .content {
+        font-size: 30px;
+    }
+
+    #about {
+        font-size: 30px;
+    }
+
+    .book-container {
+        flex-wrap: wrap;
+        gap: 35px;
+    }
+}
+
+
+/* Mobile screens */
+@media screen and (max-width: 768px) {
+
+    /* Navbar */
+    #sec1 {
+        flex-direction: column;
+        position: relative;
+        padding: 10px;
+        gap: 15px;
+    }
+
+    #sec1 article img {
+        height: 65px;
+    }
+
+    #sec1 article a {
+        font-size: 13px;
+        margin: 8px;
+    }
+
+    /* Home section */
+    #sec2 {
+        height: auto;
+        min-height: 70vh;
+        padding: 25px;
+        background-position: center;
+    }
+
+    #sec2 .content {
+        font-size: 22px;
+    }
+
+    /* About section */
+    #about {
+        font-size: 22px;
+        padding: 25px 15px;
+    }
+
+    #about h4 {
+        font-size: 22px;
+    }
+
+    /* Bestsellers */
+    .book-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .book {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .book img {
+        max-width: 100%;
+        height: 280px;
+        object-fit: contain;
+    }
+
+}
+
+
+/* Small mobile screens */
+@media screen and (max-width: 480px) {
+
+    #sec1 article a {
+        font-size: 11px;
+        margin: 5px;
+    }
+
+    #sec2 .content {
+        font-size: 18px;
+    }
+
+    #about {
+        font-size: 18px;
+    }
+
+    #bestsellers h1 {
+        font-size: 30px;
+    }
+
+    #bestsellers .subtitle {
+        font-size: 17px;
+    }
+
+    .book h2 {
+        font-size: 19px;
+    }
+
+}
+
+
+/* CATEGORIES SECTION */
+
+.categories {
+    background-color:#DCCBB5;
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.category-small {
+    color: #8C6338;
+    font-size: 14px;
+    letter-spacing: 4px;
+}
+
+.categories h1 {
+    color: #35251D;
+    font-size: 38px;
+    margin: 15px 0;
+    letter-spacing: 2px;
+}
+
+.category-line {
+    width: 65px;
+    height: 3px;
+    background-color: #B08A45;
+    margin: 20px auto;
+}
+
+.category-intro {
+    color: #665548;
+    font-size: 17px;
+    margin-bottom: 40px;
+}
+
+/* CATEGORY CARDS */
+
+.category-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.category-card {
+    padding: 30px;
+    text-align: left;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.category-card span {
+    color: #E9CF9B;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.category-card h2 {
+    color: #FFF8EA;
+    font-size: 27px;
+    margin: 20px 0 10px;
+}
+
+.category-card p {
+    color: #F0E5D7;
+    font-size: 14px;
+}
+
+/* DIFFERENT CARD COLOURS */
+
+.fiction {
+    background-color: #75443F;
+}
+
+.mystery {
+    background-color: #4B5943;
+}
+
+.romance {
+    background-color: #394B60;
+}
+
+.fantasy {
+    background-color: #886C46;
+}
+
+.history {
+    background-color: #55483D;
+}
+
+.selfhelp {
+    background-color: #925D48;
+}
+
+/* HOVER EFFECT */
+
+.category-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 15px #35251D35;
+}
+
+/* FOOTER TEXT */
+
+.category-footer {
+    color: #8C6338;
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-top: 45px;
+}
+@media (max-width: 600px) {
+
+    .categories {
+        padding: 55px 6%;
+    }
+
+    .categories h1 {
+        font-size: 27px;
+    }
+
+    .category-container {
+        grid-template-columns: 1fr;
+    }
+
+    .category-card {
+        padding: 25px;
+    }
+}
+
+/* BESTSELLERS SECTION */
+
+.bestsellers {
+    background-color: #211710;
+    padding: 60px 40px;
+    text-align: center;
+}
+
+/* Main Heading */
+
+.bestsellers h1 {
+    color: #F3E5CC;
+    font-size: 45px;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+/* Subtitle */
+
+.subtitle {
+    color: #C6A15B;
+    font-size: 22px;
+    font-style: italic;
+    margin-bottom: 45px;
+}
+
+/* Book Container */
+
+.book-container {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 30px;
+}
+
+/* Individual Book */
+
+.book {
+    width: 250px;
+    color: #F3E5CC;
+}
+
+/* Book Images */
+
+.book img {
+    width: 220px;
+    height: 310px;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+/* Book Title */
+
+.book h2 {
+    font-size: 23px;
+    margin: 10px 0;
+}
+
+/* Author Name */
+
+.book .author {
+    color: #C6A15B;
+    font-style: italic;
+    font-size: 17px;
+}
+
+/* Price */
+
+.book h3 {
+    font-size: 24px;
+    margin: 15px 0;
+}
+
+/* Add to Cart Button */
+
+.book button {
+    background-color: transparent;
+    color: #C6A15B;
+    border: 2px solid #C6A15B;
+    padding: 10px 30px;
+    font-size: 17px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.book button:hover {
+    background-color: #C6A15B;
+    color: #211710;
+}
+
+/* Explore Button */
+
+.explore-btn {
+    display: inline-block;
+    color: #C6A15B;
+    text-decoration: none;
+    border-bottom: 1px solid #C6A15B;
+    padding: 10px 25px;
+    margin-top: 50px;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .book-container {
+        flex-direction: column;
+    }
+
+    .bestsellers h1 {
+        font-size: 32px;
+    }
+
+    .book {
+        margin-bottom: 30px;
+    }
+
+}
+        #contact{
+            background-color:#800020;
+            padding: 80px;
+            text-align: center;
+        }
+        #contact{
+            color: rgb(223, 198, 165);
+            letter-spacing: 3px;
+            border:2px solid #B08A45;
+            border-radius: 10px;
+            padding: 30px;
+            margin:10px;
+            font-size:xx-large;
+        }
+        #cont{
+            color:white;
+        }
+        #contact a{
+            text-decoration: none;
+            color:bisque;
+        }
+        #contact h3{
+            color:rgb(229, 196, 113);
+        }
+
+
+    </style>
+</head>
+<body>
+    <section id="sec1">
+        <article>
+            <img src="book store real.jpg">
+        </article>
+        <article>
+            <a href="#Home">Home</a>
+            <a href="#Categories">Categories</a>
+            <a href="#bestsellers">Bestsellers</a>
+            
+            <a href="#about">About</a>    
+            <a href="#contact">Contact</a>
+        </article>
+    </section>
+    <section id="sec2">
+            <article id="Home">
+            <div class="content">
+                <h1>BookVerse</h1><br><br>
+            <h5>Every Book Opens a New World.</h5>
+            <p> Welcome to BOOKVERSE – your destination for<br> discovering amazing books and unforgettable stories.<br><br>
+                Explore a carefully selected collection of fiction,<br> romance, mystery, self-help, education and much more.<br> Whether you love thrilling adventures <br>or meaningful stories, there is something waiting for you.</p>
+            </article>
+            </div>
+    </section>
+    <section class="categories" id="Categories">
+
+    <p class="category-small">THE WORLD OF BOOKS</p>
+
+    <h1>EXPLORE CATEGORIES</h1>
+
+    <p class="category-intro">
+        A story for every reader, a world in every book.
+    </p>
+
+    <div class="category-container">
+
+        <div class="category-card fiction">
+            <span>01 / COLLECTION</span>
+            <h2>FICTION</h2>
+            <p>Worlds of imagination</p>
+        </div>
+
+        <div class="category-card mystery">
+            <span>02 / COLLECTION</span>
+            <h2>MYSTERY</h2>
+            <p>Secrets await</p>
+        </div>
+
+        <div class="category-card romance">
+            <span>03 / COLLECTION</span>
+            <h2>ROMANCE</h2>
+            <p>Stories of the heart</p>
+        </div>
+
+        <div class="category-card fantasy">
+            <span>04 / COLLECTION</span>
+            <h2>FANTASY</h2>
+            <p>Beyond reality</p>
+        </div>
+
+        <div class="category-card history">
+            <span>05 / COLLECTION</span>
+            <h2>HISTORY</h2>
+            <p>Stories from the past</p>
+        </div>
+
+        <div class="category-card selfhelp">
+            <span>06 / COLLECTION</span>
+            <h2>SELF-HELP</h2>
+            <p>Learn and grow</p>
+        </div>
+
+    </div>
+
+    <p class="category-footer">
+        READ. IMAGINE. DISCOVER.
+    </p>
+
+</section>
+
+<section class="bestsellers" id="bestsellers">
+
+    <h1>BESTSELLERS</h1>
+    <p class="subtitle">Discover the most loved books</p>
+
+    <div class="book-container">
+
+        <!-- Book 1 -->
+        <div class="book">
+            <img src="gatsbay.webp" alt="The Great Gatsby">
+
+            <h2>The Great Gatsby</h2>
+            <p class="author">F. Scott Fitzgerald</p>
+            <h3>₹299</h3>
+
+            <button>Add to Cart</button>
+        </div>
+
+        <!-- Book 2 -->
+        <div class="book">
+            <img src="129915654.jpg" alt="Pride and Prejudice">
+
+            <h2>Pride and Prejudice</h2>
+            <p class="author">Jane Austen</p>
+            <h3>₹349</h3>
+
+            <button>Add to Cart</button>
+        </div>
+
+        <!-- Book 3 -->
+        <div class="book">
+            <img src="alchemist.webp" alt="The Alchemist">
+
+            <h2>The Alchemist</h2>
+            <p class="author">Paulo Coelho</p>
+            <h3>₹249</h3>
+
+            <button>Add to Cart</button>
+        </div>
+
+    </div>
+
+    <a href="#categories" class="explore-btn">
+        EXPLORE ALL BOOKS →
+    </a>
+
+</section>
+
+
+    <section id="about">
+        <br>
+        <h4>OUR JOURNEY</h4><br>
+        <h2>THE BEGINNING OF<br>BOOKVERSE</h2><br><hr><br>
+        <h5>Established in 2024</h5><br>
+        <p class="about-description">
+            BOOKVERSE was created with a simple vision —
+            to bring readers closer to the wonderful world
+            of books. What began as a small idea grew into
+            a place where stories, knowledge and imagination
+            come together. Our mission is to make discovering
+            and exploring books a delightful experience
+            for everyone.
+        </p><br><hr><br>
+        <h4>OUR MISSION</h4><br>
+        <p id="italic">"Every great journey begins with a single page"</p><br>
+        <p id="gold">READ.IMAGINE.DISCOVER</p>
+    </section>
+    <section id="contact">
+        <p id="cont">We would love to hear from you</p>
+        <h2>GET IN TOUCH</h2>
+        <div class="us">
+            <h4>Contact us</h4>
+            <p> We would love to hear from you.</p><br><hr>
+            <br><h3>Email Address</h3>
+            <a href="mailto:hello@bookverse.com">hello@bookverse.com</a>
+            <br>
+            <h3>Phone Number</h3>
+            <a href="9456123787">9456123787</a>
+            <h3>Location</h3>
+            <p>Chandigarh, India</p>
+        </div>
+    </section>
+
+
+</body>
+</html>
